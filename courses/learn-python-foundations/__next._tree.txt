@@ -1,0 +1,5 @@
+:HL["/benjie-code-camp/_next/static/chunks/1ov0tbcl65lm8.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"learn-python-foundations","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"courses","h":96,"c":"$Q2"}]]
+0:{"b":"67SLrrCyTu_Rm0ScLU2o2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
