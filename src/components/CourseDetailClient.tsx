@@ -17,6 +17,7 @@ import { Course } from "@/types/course";
 import { EnrollButton } from "./EnrollButton";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SnowToggle } from "./SnowToggle";
 
 interface CourseDetailClientProps {
   course: Course;
@@ -47,7 +48,8 @@ export function CourseDetailClient({
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <SnowToggle compact />
             <LanguageSwitcher compact />
             <Link
               href="/"

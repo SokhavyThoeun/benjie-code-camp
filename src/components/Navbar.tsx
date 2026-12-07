@@ -6,6 +6,7 @@ import { Menu, Search, Sparkles, Terminal, X } from "lucide-react";
 import { CourseType } from "@/types/course";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SnowToggle } from "./SnowToggle";
 
 interface NavbarProps {
   search: string;
@@ -135,7 +136,8 @@ export function Navbar({
             )}
           </div>
 
-          <div className="hidden sm:block shrink-0">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <SnowToggle compact />
             <LanguageSwitcher compact />
           </div>
 
@@ -174,10 +176,8 @@ export function Navbar({
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
         <div className="border-t border-[#10162F] bg-white px-4 py-4 xl:hidden">
-          <div className="mb-3 flex items-center justify-between border-b border-[#E5E7EB] pb-3 sm:hidden">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#5D647D]">
-              {t.nav.translateLabel}
-            </span>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3 sm:hidden">
+            <SnowToggle />
             <LanguageSwitcher />
           </div>
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">

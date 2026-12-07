@@ -29,6 +29,8 @@ export interface UITranslations {
     joinFree: string;
     translateLabel: string;
     autoDetectedHint: string;
+    snowOn: string;
+    snowOff: string;
   };
   hero: {
     breadcrumbCatalog: string;
@@ -132,6 +134,8 @@ export const UI_TRANSLATIONS: Record<Language, UITranslations> = {
       joinFree: "Join Free",
       translateLabel: "Language",
       autoDetectedHint: "Auto-translate",
+      snowOn: "Snow",
+      snowOff: "Snow off",
     },
     hero: {
       breadcrumbCatalog: "Catalog",
@@ -267,6 +271,8 @@ export const UI_TRANSLATIONS: Record<Language, UITranslations> = {
       joinFree: "ចូលរួមដោយឥតគិតថ្លៃ",
       translateLabel: "ភាសា",
       autoDetectedHint: "បកប្រែស្វ័យប្រវត្តិ",
+      snowOn: "ព្រិល",
+      snowOff: "បិទព្រិល",
     },
     hero: {
       breadcrumbCatalog: "កាតាឡុក",
@@ -402,6 +408,8 @@ export const UI_TRANSLATIONS: Record<Language, UITranslations> = {
       joinFree: "S'inscrire gratuitement",
       translateLabel: "Langue",
       autoDetectedHint: "Traduction auto",
+      snowOn: "Neige",
+      snowOff: "Neige off",
     },
     hero: {
       breadcrumbCatalog: "Catalogue",

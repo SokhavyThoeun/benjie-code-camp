@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { SnowfallOverlay } from "@/components/SnowfallOverlay";
+import { SnowProvider } from "@/components/SnowProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +18,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#10162F] font-sans selection:bg-[#FFD300] selection:text-[#10162F]">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SnowProvider>
+            <SnowfallOverlay />
+            {children}
+          </SnowProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
