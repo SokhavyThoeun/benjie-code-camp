@@ -9,22 +9,22 @@ interface FlakeSpec {
   sizePx: number;
   durationSec: number;
   delaySec: number;
-  driftPx: number;
+  driftRight: boolean;
   opacity: number;
   isGlyph: boolean;
   color: string;
 }
 
 // Deterministic specs so SSR and client hydration match cleanly.
-const SNOWFLAKES: FlakeSpec[] = Array.from({ length: 34 }, (_, i) => {
-  const leftPct = Number((((i * 29 + 7) % 98) + 1).toFixed(1));
-  const sizePx = i % 3 === 0 ? 15 : i % 2 === 0 ? 11 : 7;
-  const durationSec = 9 + ((i * 7) % 10);
-  const delaySec = -((i * 1.7) % 14);
-  const driftPx = ((i % 2 === 0 ? 1 : -1) * (14 + ((i * 5) % 24)));
-  const opacity = Number((0.45 + ((i * 3) % 5) * 0.1).toFixed(2));
+const SNOWFLAKES: FlakeSpec[] = Array.from({ length: 38 }, (_, i) => {
+  const leftPct = Number((((i * 29 + 5) % 96) + 2).toFixed(1));
+  const sizePx = i % 3 === 0 ? 16 : i % 2 === 0 ? 12 : 8;
+  const durationSec = 8 + ((i * 7) % 9);
+  const delaySec = -((i * 1.6) % 14);
+  const driftRight = i % 2 === 0;
+  const opacity = Number((0.55 + ((i * 3) % 4) * 0.1).toFixed(2));
   const isGlyph = i % 2 === 0;
-  const palette = ["#3B82F6", "#60A5FA", "#3A10E5", "#0EA5E9"];
+  const palette = ["#2563EB", "#38BDF8", "#3A10E5", "#0284C7"];
   const color = palette[i % palette.length];
   return {
     id: i,
@@ -32,7 +32,7 @@ const SNOWFLAKES: FlakeSpec[] = Array.from({ length: 34 }, (_, i) => {
     sizePx,
     durationSec,
     delaySec,
-    driftPx,
+    driftRight,
     opacity,
     isGlyph,
     color,
@@ -50,33 +50,35 @@ export function SnowfallOverlay() {
       className="pointer-events-none fixed inset-0 z-30 overflow-hidden select-none"
     >
       {SNOWFLAKES.map((flake) => {
-        const style = {
+        const style: CSSProperties = {
           left: `${flake.leftPct}%`,
           animationDuration: `${flake.durationSec}s`,
           animationDelay: `${flake.delaySec}s`,
           opacity: flake.opacity,
           color: flake.color,
-          "--snow-drift": `${flake.driftPx}px`,
-        } as CSSProperties;
+        };
 
         return (
           <span
             key={flake.id}
             style={style}
-            className="snowflake-particle"
+            className={`snowflake-particle ${
+              flake.driftRight ? "snowflake-drift-right" : "snowflake-drift-left"
+            }`}
           >
             {flake.isGlyph ? (
               <span
                 style={{
                   fontSize: `${flake.sizePx}px`,
-                  textShadow: "0 1px 2px rgba(255,255,255,0.9)",
+                  lineHeight: 1,
+                  textShadow: "0 1px 3px rgba(255,255,255,0.95)",
                 }}
               >
                 ❄
               </span>
             ) : (
               <span
-                className="block rounded-full border border-white/80"
+                className="block rounded-full border border-white/90 shadow-xs"
                 style={{
                   width: `${flake.sizePx}px`,
                   height: `${flake.sizePx}px`,

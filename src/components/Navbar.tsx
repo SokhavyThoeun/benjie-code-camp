@@ -136,9 +136,11 @@ export function Navbar({
             )}
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <SnowToggle compact />
-            <LanguageSwitcher compact />
+            <div className="hidden sm:block">
+              <LanguageSwitcher compact />
+            </div>
           </div>
 
           <div className="hidden md:flex items-center gap-2 shrink-0">

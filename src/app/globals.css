@@ -27,15 +27,27 @@
   box-shadow: 5px 5px 0px #10162f;
 }
 
-@keyframes snowfall-fall {
+@keyframes snowfall-right {
   0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    transform: translate3d(0px, -10vh, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(var(--snow-drift, 18px), 50vh, 0) rotate(180deg);
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
   }
   100% {
-    transform: translate3d(calc(var(--snow-drift, 18px) * -0.6), 108vh, 0) rotate(360deg);
+    transform: translate3d(-10px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes snowfall-left {
+  0% {
+    transform: translate3d(0px, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-18px, 50vh, 0) rotate(-180deg);
+  }
+  100% {
+    transform: translate3d(10px, 110vh, 0) rotate(-360deg);
   }
 }
 
@@ -43,14 +55,14 @@
   position: absolute;
   top: -8vh;
   will-change: transform;
-  animation-name: snowfall-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .snowflake-particle {
-    animation: none;
-    display: none;
-  }
+.snowflake-drift-right {
+  animation-name: snowfall-right;
+}
+
+.snowflake-drift-left {
+  animation-name: snowfall-left;
 }
